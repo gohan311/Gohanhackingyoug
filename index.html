@@ -1,0 +1,625 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKIBIDI TOILET ATTACK</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#050505;
+}
+
+section{
+ display:none;
+ min-height:100vh;
+ text-align:center;
+}
+
+/* MAIN MENU */
+
+#menu{
+ display:block;
+ position:relative;
+ overflow:hidden;
+ min-height:100vh;
+ background:#48baff;
+}
+
+.sky{
+ height:100vh;
+ min-height:650px;
+ position:relative;
+ overflow:hidden;
+ background:linear-gradient(#0877f5,#65caff 55%,#c8f5ff);
+}
+
+.cloud{
+ position:absolute;
+ font-size:65px;
+ animation:clouds 8s infinite alternate;
+}
+
+.cloud.one{top:80px;left:2%}
+.cloud.two{top:130px;right:3%}
+.cloud.three{top:230px;left:30%;font-size:45px}
+
+@keyframes clouds{
+ to{transform:translateX(35px)}
+}
+
+.heli{
+ position:absolute;
+ font-size:55px;
+ z-index:4;
+ animation:fly 6s infinite alternate ease-in-out;
+}
+
+.heli.left{top:10px;left:8%}
+.heli.right{top:20px;right:8%;animation-delay:1s}
+
+@keyframes fly{
+ to{transform:translate(60px,15px)}
+}
+
+.title{
+ position:relative;
+ z-index:8;
+ padding:15px 5px 0;
+}
+
+.title h1{
+ margin:5px 0;
+ font-size:clamp(38px,8vw,75px);
+ font-weight:1000;
+ color:white;
+ line-height:.95;
+ -webkit-text-stroke:3px black;
+ text-shadow:5px 7px #111;
+}
+
+.title .attack{
+ color:#ff1638;
+ font-size:1.15em;
+}
+
+.city{
+ position:absolute;
+ bottom:145px;
+ width:100%;
+ height:260px;
+ display:flex;
+ justify-content:space-around;
+ align-items:end;
+ z-index:1;
+}
+
+.building{
+ width:13%;
+ height:190px;
+ background:#687b91;
+ border:3px solid #34495e;
+ background-image:
+ repeating-linear-gradient(90deg,transparent 0 17px,#ffe28a 18px 27px,transparent 28px 40px),
+ repeating-linear-gradient(0deg,transparent 0 22px,#344b68 23px 29px);
+}
+
+.building:nth-child(2){height:240px;background-color:#bd7655}
+.building:nth-child(3){height:165px;background-color:#728b9e}
+.building:nth-child(4){height:225px;background-color:#b6a07c}
+.building:nth-child(5){height:185px;background-color:#627c9b}
+.building:nth-child(6){height:250px;background-color:#9c6c75}
+.building:nth-child(7){height:160px;background-color:#788a9e}
+
+.ground{
+ position:absolute;
+ bottom:0;
+ height:180px;
+ width:100%;
+ background:linear-gradient(#67cf39,#22832c);
+ z-index:3;
+ border-top:8px solid #8ae64e;
+}
+
+.toilet{
+ position:absolute;
+ z-index:5;
+ font-size:clamp(45px,8vw,90px);
+ filter:drop-shadow(3px 5px 2px #333);
+}
+
+.toilet.left{bottom:95px;left:1%}
+.toilet.right{bottom:95px;right:1%}
+.toilet.small1{bottom:150px;left:28%;font-size:43px}
+.toilet.small2{bottom:155px;right:28%;font-size:43px}
+.toilet.small3{bottom:160px;left:49%;font-size:35px}
+.toilet.small4{bottom:165px;right:10%;font-size:36px}
+
+.playArea{
+ position:absolute;
+ z-index:10;
+ top:48%;
+ left:50%;
+ transform:translate(-50%,-50%);
+}
+
+#play{
+ background:#20f000;
+ color:white;
+ font-size:clamp(35px,8vw,65px);
+ font-weight:1000;
+ padding:12px 65px;
+ border:7px solid #111;
+ border-radius:45px;
+ text-shadow:4px 4px black;
+ box-shadow:0 10px #111;
+ cursor:pointer;
+}
+
+#play:active{
+ transform:translateY(7px);
+ box-shadow:0 3px #111;
+}
+
+.subtitle{
+ position:absolute;
+ z-index:10;
+ bottom:15px;
+ width:100%;
+ color:white;
+ font-size:19px;
+ font-weight:bold;
+ text-shadow:2px 2px black;
+}
+
+/* DOWNLOAD */
+
+#downloadScreen{
+ background:#050505;
+ color:lime;
+ font-family:monospace;
+ padding:20px;
+}
+
+.downloadBox{
+ max-width:430px;
+ margin:120px auto;
+ padding:25px;
+ background:#111;
+ border:2px solid lime;
+ box-shadow:0 0 25px lime;
+}
+
+.bar{
+ height:25px;
+ border:2px solid lime;
+ margin:20px 0;
+}
+
+#progress{
+ height:100%;
+ width:0%;
+ background:lime;
+}
+
+/* POPUPS */
+
+#popupScreen{
+ background:#020202;
+ color:white;
+ font-family:monospace;
+ padding:10px;
+ overflow:hidden;
+}
+
+.hackerTitle{
+ color:red;
+ font-size:25px;
+ text-shadow:0 0 15px red;
+ animation:flicker 1s infinite alternate;
+}
+
+@keyframes flicker{
+ to{opacity:.7}
+}
+
+#popupArea{
+ position:relative;
+ width:100%;
+ min-height:85vh;
+}
+
+.popup{
+ position:absolute;
+ width:min(225px,65vw);
+ background:#101010;
+ color:#ff3838;
+ border:2px solid red;
+ box-shadow:0 0 15px red;
+ text-align:left;
+ padding:11px;
+ overflow-wrap:anywhere;
+ animation:appear .15s;
+}
+
+.popup.error{
+ color:orange;
+ border-color:orange;
+ box-shadow:0 0 15px orange;
+}
+
+.popupHeader{
+ background:#a00000;
+ color:white;
+ font-weight:bold;
+ padding:8px;
+ margin:-11px -11px 12px;
+}
+
+.popup.error .popupHeader{background:#a65a00}
+
+.popup h3{font-size:17px}
+.popup p{font-size:13px}
+
+.popup button{
+ background:#222;
+ color:white;
+ border:1px solid #aaa;
+ padding:6px 15px;
+ cursor:pointer;
+}
+
+@keyframes appear{
+ from{transform:scale(.2)}
+ to{transform:scale(1)}
+}
+
+/* ADDRESS SCREEN */
+
+#passwordScreen{
+ background:#050505;
+ color:lime;
+ font-family:monospace;
+ padding:20px;
+}
+
+.passwordBox{
+ max-width:430px;
+ margin:100px auto;
+ padding:25px;
+ background:#111;
+ border:2px solid lime;
+ box-shadow:0 0 25px lime;
+}
+
+.passwordBox h1{font-size:30px}
+
+input{
+ width:100%;
+ padding:14px;
+ margin:15px 0;
+ background:black;
+ color:lime;
+ border:2px solid lime;
+ font-size:18px;
+}
+
+.submit{
+ background:lime;
+ color:black;
+ font-weight:bold;
+ font-size:19px;
+ padding:12px 30px;
+ border:none;
+ cursor:pointer;
+}
+
+/* ENDING */
+
+#ending{
+ background:linear-gradient(#20aaff,#54ed77);
+ color:white;
+ padding:40px 15px;
+}
+
+#ending h1{
+ font-size:clamp(35px,8vw,65px);
+ color:#19ed00;
+ -webkit-text-stroke:2px black;
+ text-shadow:4px 4px black;
+}
+
+.bigEmoji{font-size:100px}
+
+#ending button{
+ background:#20ed00;
+ border:4px solid black;
+ padding:15px 35px;
+ font-size:23px;
+ font-weight:bold;
+ border-radius:15px;
+}
+
+@media(max-width:500px){
+ .toilet.left,.toilet.right{font-size:55px}
+ .building{width:14%}
+ .title h1{-webkit-text-stroke:2px black}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MAIN MENU -->
+
+<section id="menu">
+<div class="sky">
+
+<div class="cloud one">☁️</div>
+<div class="cloud two">☁️</div>
+<div class="cloud three">☁️</div>
+
+<div class="heli left">🚁</div>
+<div class="heli right">🚁</div>
+
+<div class="title">
+<h1>
+SKIBIDI TOILET
+<br>
+<span class="attack">ATTACK</span>
+</h1>
+</div>
+
+<div class="city">
+<div class="building"></div>
+<div class="building"></div>
+<div class="building"></div>
+<div class="building"></div>
+<div class="building"></div>
+<div class="building"></div>
+<div class="building"></div>
+</div>
+
+<div class="ground"></div>
+
+<div class="toilet left">🚽</div>
+<div class="toilet right">🚽</div>
+<div class="toilet small1">🚽</div>
+<div class="toilet small2">🚽</div>
+<div class="toilet small3">🚽</div>
+<div class="toilet small4">🚽</div>
+
+<div class="playArea">
+<button id="play" onclick="startGame()">PLAY</button>
+</div>
+
+<div class="subtitle">
+🚽 THE ULTIMATE SKIBIDI BATTLE 🚽
+</div>
+
+</div>
+</section>
+
+<!-- DOWNLOAD SCREEN -->
+
+<section id="downloadScreen">
+<div class="downloadBox">
+
+<h2>DOWNLOADING VIRUS...</h2>
+<p>Initializing system...</p>
+
+<div class="bar">
+<div id="progress"></div>
+</div>
+
+<h2 id="percent">0%</h2>
+<p>Please wait...</p>
+
+</div>
+</section>
+
+<!-- HACKER POPUPS -->
+
+<section id="popupScreen">
+
+<h2 class="hackerTitle">
+⚠ SYSTEM COMPROMISED ⚠
+</h2>
+
+<div id="popupArea"></div>
+
+</section>
+
+<!-- ADDRESS SCREEN -->
+
+<section id="passwordScreen">
+
+<div class="passwordBox">
+
+<h1>ENTER YOUR ADDRESS</h1>
+
+<p>Enter your address below:</p>
+
+<input
+ id="secret"
+ type="text"
+ placeholder="Enter your address..."
+ autocomplete="off"
+>
+
+<button class="submit" onclick="checkPassword()">
+SUBMIT
+</button>
+
+<p id="wrong" style="color:red"></p>
+
+<small>Use a made-up address. Nothing is collected or saved.</small>
+
+</div>
+
+</section>
+
+<!-- ENDING -->
+
+<section id="ending">
+
+<div class="bigEmoji">🚽😂</div>
+
+<h1>JUST A PRANK BRO!</h1>
+
+<h2>NO WORRIES!</h2>
+
+<h2>YOU SURVIVED SKIBIDI TOILET ATTACK!</h2>
+
+<button onclick="location.reload()">
+PLAY AGAIN
+</button>
+
+</section>
+
+<script>
+
+/* SCREEN SWITCHING */
+
+function showScreen(id){
+
+ document.querySelectorAll("body > section").forEach(section=>{
+  section.style.display="none";
+ });
+
+ document.getElementById(id).style.display="block";
+}
+
+/* START GAME */
+
+function startGame(){
+
+ showScreen("downloadScreen");
+
+ const start=Date.now();
+
+ const timer=setInterval(()=>{
+
+  const progress=Math.min(
+   100,
+   Math.floor((Date.now()-start)/20)
+  );
+
+  document.getElementById("progress").style.width=
+   progress+"%";
+
+  document.getElementById("percent").innerText=
+   progress+"%";
+
+  if(progress>=100){
+
+   clearInterval(timer);
+   launchPopups();
+
+  }
+
+ },20);
+
+}
+
+/* CREATE 50 POPUPS */
+
+function launchPopups(){
+
+ showScreen("popupScreen");
+
+ let count=0;
+
+ const area=document.getElementById("popupArea");
+
+ area.innerHTML="";
+
+ const timer=setInterval(()=>{
+
+  count++;
+
+  const error=count%2===0;
+
+  const popup=document.createElement("div");
+
+  popup.className="popup "+(error?"error":"");
+
+  popup.innerHTML=`
+
+   <div class="popupHeader">
+    ${error?"SYSTEM ERROR":"VIRUS DETECTED"}
+   </div>
+
+   <h3>
+    ${error?"CRITICAL SYSTEM ERROR!":"SECURITY WARNING!"}
+   </h3>
+
+   <p>
+    ${error
+      ?"System operation interrupted."
+      :"Unauthorized activity detected."}
+   </p>
+
+   <button onclick="this.parentElement.remove()">
+    DISMISS
+   </button>
+
+  `;
+
+  const width=Math.min(235,area.clientWidth);
+
+  popup.style.left=
+   Math.random()*Math.max(0,area.clientWidth-width)+"px";
+
+  popup.style.top=
+   Math.random()*Math.max(0,area.clientHeight-160)+"px";
+
+  popup.style.zIndex=count;
+
+  area.appendChild(popup);
+
+  if(count>=50){
+
+   clearInterval(timer);
+
+   setTimeout(()=>{
+
+    area.innerHTML="";
+    showScreen("passwordScreen");
+
+   },3000);
+
+  }
+
+ },100);
+
+}
+
+/* CHECK ADDRESS FIELD */
+
+function checkPassword(){
+
+ const answer=document.getElementById("secret").value;
+
+ if(answer==="GH24"){
+
+  showScreen("ending");
+
+ }else{
+
+  document.getElementById("wrong").innerText=
+   "WRONG! TRY AGAIN!";
+
+ }
+
+}
+
+</script>
+
+</body>
+</html>
